@@ -37,6 +37,7 @@ const DefaultLayout = ({ children }) => (
               title
               date(formatString: "YYYY-MM-DD")
               tags
+              categories
             }
           }
         }
@@ -57,7 +58,10 @@ const DefaultLayout = ({ children }) => (
             slug: node.fields.slug,
             date: node.frontmatter.date,
             excerpt: node.excerpt,
-            tags: node.frontmatter.tags,
+            tags: [
+              ...(node.frontmatter.tags || []),
+              ...(node.frontmatter.categories || []),
+            ],
           }))}
         />
         {children}
